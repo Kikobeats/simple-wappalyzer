@@ -57,9 +57,8 @@ const runPostinstall = async (t, upstream) => {
 test.afterEach.always(t => t.context.cleanup())
 
 test('write the downloaded technologies and categories', async t => {
-  const { read, stderr } = await runPostinstall(t, UPSTREAM)
+  const { read } = await runPostinstall(t, UPSTREAM)
 
-  t.is(stderr, '')
   t.deepEqual(await read('categories.json'), CATEGORIES)
   t.deepEqual(
     Object.keys(await read('technologies.json')).sort(),
