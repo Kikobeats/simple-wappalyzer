@@ -10,7 +10,8 @@ const test = require('ava')
 
 const POSTINSTALL = path.resolve(__dirname, '../scripts/postinstall.js')
 const OFFLINE = path.resolve(__dirname, 'helpers/offline.js')
-const DATA_PATH = '/enthec/webappanalyzer/main/src'
+const DATA_PATH = 'raw.githubusercontent.com/enthec/webappanalyzer/main/src'
+const POSTINSTALL_TIMEOUT_MS = 30000
 const TECHNOLOGY_FILES = ['_', ...'abcdefghijklmnopqrstuvwxyz']
 const CATEGORIES = { 1: { name: 'CMS' } }
 
@@ -26,7 +27,7 @@ const UPSTREAM = {
 
 const runPostinstall = async (t, upstream) => {
   const server = createServer((req, res) => {
-    const body = upstream[req.url]
+    const body = upstream[`${req.headers.host}${req.url}`]
     res.statusCode = body ? 200 : 404
     res.end(JSON.stringify(body))
   })
@@ -44,7 +45,7 @@ const runPostinstall = async (t, upstream) => {
     {
       cwd,
       env: { ...process.env, OFFLINE_PORT: String(server.address().port) },
-      timeout: 30000
+      timeout: POSTINSTALL_TIMEOUT_MS
     }
   )
 
