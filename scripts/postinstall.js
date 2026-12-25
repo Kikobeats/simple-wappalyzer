@@ -1,7 +1,7 @@
 'use strict'
 
 const writeJsonFile = require('write-json-file')
-const got = require('@kikobeats/got')
+const got = require('got').default
 
 const shouldFetchData = require('./should-fetch-data')
 

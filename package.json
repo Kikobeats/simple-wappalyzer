@@ -35,7 +35,7 @@
     "wappalyzer"
   ],
   "dependencies": {
-    "@kikobeats/got": "~11.8.8",
+    "got": "~16.3.2",
     "html-scripts": "~2.1.0",
     "null-prototype-object": "~1.2.7",
     "tough-cookie": "~6.1.0",
@@ -61,7 +61,7 @@
     "standard-version": "latest"
   },
   "engines": {
-    "node": ">= 20.19"
+    "node": ">= 22.12"
   },
   "files": [
     "scripts",
