@@ -2,6 +2,33 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.0.0 (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* needs Node.js 22.12 or later.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+* test: run postinstall offline against the got import
+
+Nothing loaded scripts/postinstall.js, so a broken got import passed the suite.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* test: accept the require(esm) warning Node.js 22.12 prints
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+* test: match the upstream host in the offline stub
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+### Features
+
+* move to got 16 ([#140](https://github.com/Kikobeats/simple-wappalyzer/issues/140)) ([f1b815b](https://github.com/Kikobeats/simple-wappalyzer/commit/f1b815b826cef4c3230e33df87a74e89aad0bf0a))
+
 ### 2.0.4 (2026-11-10)
 
 ### 2.0.3 (2026-10-28)
