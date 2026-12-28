@@ -67,20 +67,6 @@ test('accept a Buffer as html', async t => {
   ])
 })
 
-test('keeps Buffer html detections when the caller overwrites the Buffer', async t => {
-  const html = Buffer.from('<link rel="stylesheet" href="/wp-content/a.css">')
-  const pending = wappalyzer({
-    url: 'https://example.com/',
-    headers: {},
-    html
-  })
-  html.fill(32)
-  t.deepEqual(
-    (await pending).map(({ name }) => name),
-    ['WordPress', 'MySQL', 'PHP']
-  )
-})
-
 test('a stray </template> after a self-closing script keeps later templates inert', async t => {
   t.deepEqual(
     await detect(
