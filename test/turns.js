@@ -1,10 +1,12 @@
 'use strict'
 
-const { default: test } = require('ava')
+const test = require('ava')
 
+const core = require('wappalyzer-core')
 const wappalyzer = require('../src')
 
 const MAX_BLOCK_SHARE = 0.5
+const MAX_TURN_SHARE = 0.5
 
 const largePage = `<html><head><meta name="generator" content="WordPress 6.1"></head><body>${'<div class="card"><a href="/item">Item</a></div>'.repeat(
   40000
@@ -46,5 +48,9 @@ test('lets the event loop turn while it analyzes a large page', async t => {
   const total = performance.now() - start
   t.true(technologies.some(({ name }) => name === 'WordPress'))
   t.true(turns > 3, `${turns} turns`)
+  t.true(
+    turns < core.technologies.length * MAX_TURN_SHARE,
+    `${turns} turns for ${core.technologies.length} technologies`
+  )
   t.true(longest < total * MAX_BLOCK_SHARE, `${longest}ms of ${total}ms`)
 })
