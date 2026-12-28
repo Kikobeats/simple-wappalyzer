@@ -21,12 +21,18 @@ test('keeps every detection when analyze returns a large list', async t => {
     cookies: {},
     html: ''
   })[0]
-  const original = core.analyze
+  const originalAnalyze = core.analyze
+  const originalResolve = core.resolve
   let first = true
+  let kept = 0
   core.analyze = () => {
     if (!first) return []
     first = false
     return Array(MANY_DETECTIONS).fill(sample)
+  }
+  core.resolve = detections => {
+    kept = detections.length
+    return originalResolve(detections)
   }
   try {
     const names = (
@@ -36,8 +42,10 @@ test('keeps every detection when analyze returns a large list', async t => {
         html: ''
       })
     ).map(({ name }) => name)
+    t.is(kept, MANY_DETECTIONS)
     t.true(names.includes('Nginx'))
   } finally {
-    core.analyze = original
+    core.analyze = originalAnalyze
+    core.resolve = originalResolve
   }
 })

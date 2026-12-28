@@ -99,8 +99,9 @@ const analyzeInTurns = async items => {
 
 module.exports = async ({ url, headers, html }) => {
   loadTechnologies()
+  const page = Buffer.isBuffer(html) ? html.toString() : html
   const { href: baseUrl } = new URL(url ?? 'about:blank')
-  const { meta, script } = elements(html, ELEMENT_TAGS, ELEMENT_OPTIONS)
+  const { meta, script } = elements(page, ELEMENT_TAGS, ELEMENT_OPTIONS)
 
   const normalizedHeaders = getHeaders(headers)
 
@@ -110,7 +111,7 @@ module.exports = async ({ url, headers, html }) => {
     headers: normalizedHeaders,
     scriptSrc: getScriptSrc(script, baseUrl),
     cookies: getCookies(normalizedHeaders['set-cookie']),
-    html
+    html: page
   })
 
   return wappalyzer.resolve(detections)
