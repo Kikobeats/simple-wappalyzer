@@ -90,7 +90,9 @@ const analyzeInTurns = async items => {
       await nextTurn()
       sliceStart = performance.now()
     }
-    detections.push(...wappalyzer.analyze(items, [technology]))
+    for (const detection of wappalyzer.analyze(items, [technology])) {
+      detections.push(detection)
+    }
   }
   return detections
 }
