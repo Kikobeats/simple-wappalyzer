@@ -1,5 +1,6 @@
 'use strict'
 
+const { setImmediate: nextTurn } = require('timers/promises')
 const NullProtoObj = require('null-prototype-object')
 const wappalyzer = require('wappalyzer-core')
 const { Cookie } = require('tough-cookie')
@@ -7,6 +8,8 @@ const { elements } = require('html-scripts')
 
 const ELEMENT_TAGS = ['meta', 'script']
 const ELEMENT_OPTIONS = { scripting: false }
+
+const SLICE_MS = 20
 
 let technologiesReady = false
 let categoriesReady = false
@@ -78,20 +81,37 @@ const getScriptSrc = (scripts, baseUrl) => [
   )
 ]
 
+const analyzeInTurns = async items => {
+  const detections = []
+  await nextTurn()
+  let sliceStart = performance.now()
+  for (const technology of wappalyzer.technologies) {
+    if (performance.now() - sliceStart >= SLICE_MS) {
+      await nextTurn()
+      sliceStart = performance.now()
+    }
+    for (const detection of wappalyzer.analyze(items, [technology])) {
+      detections.push(detection)
+    }
+  }
+  return detections
+}
+
 module.exports = async ({ url, headers, html }) => {
   loadTechnologies()
+  const page = Buffer.isBuffer(html) ? html.toString() : html
   const { href: baseUrl } = new URL(url ?? 'about:blank')
-  const { meta, script } = elements(html, ELEMENT_TAGS, ELEMENT_OPTIONS)
+  const { meta, script } = elements(page, ELEMENT_TAGS, ELEMENT_OPTIONS)
 
   const normalizedHeaders = getHeaders(headers)
 
-  const detections = await wappalyzer.analyze({
+  const detections = await analyzeInTurns({
     url,
     meta: getMeta(meta),
     headers: normalizedHeaders,
     scriptSrc: getScriptSrc(script, baseUrl),
     cookies: getCookies(normalizedHeaders['set-cookie']),
-    html
+    html: page
   })
 
   return wappalyzer.resolve(detections)

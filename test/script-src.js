@@ -7,9 +7,9 @@ const wappalyzer = require('../src')
 
 const scriptSrcByHtml = new Map()
 const { analyze } = core
-core.analyze = items => {
+core.analyze = (items, technologies) => {
   scriptSrcByHtml.set(items.html, items.scriptSrc)
-  return analyze(items)
+  return analyze(items, technologies)
 }
 
 const scriptSrcFor = async ({ url, html }) => {
